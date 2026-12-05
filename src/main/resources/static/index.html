@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Estudiantes - AppSesion04</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Gestión Académica de Estudiantes</h1>
+    </header>
+
+    <section class="card">
+        <h2 id="form-title">Registrar Nuevo Estudiante</h2>
+        <form id="estudiante-form">
+            <input type="hidden" id="estudiante-id">
+            <div class="grid-form">
+                <div>
+                    <label for="dni">DNI (8 dígitos)</label>
+                    <input type="text" id="dni" maxlength="8" placeholder="Ej. 87654321" required>
+                </div>
+                <div>
+                    <label for="nombre">Nombre Completo</label>
+                    <input type="text" id="nombre" placeholder="Ej. Nombre completo" required>
+                </div>
+                <div>
+                    <label for="email">Correo Electrónico</label>
+                    <input type="email" id="email" placeholder="Ej. correo@gmail.com" required>
+                </div>
+                <div>
+                    <label for="curso">Curso</label>
+                    <input type="text" id="curso" placeholder="Ej. Desarrollo Web" required>
+                </div>
+                <div class="full-width">
+                    <label for="notas">Notas (separadas por comas, de 0 a 20)</label>
+                    <input type="text" id="notas" placeholder="Ej. 16, 18, 17.5" required>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="submit" id="btn-guardar" class="btn-primary">Registrar Estudiante</button>
+                <button type="button" id="btn-actualizar-dni" class="btn-secondary" style="display:none;">Actualizar por DNI</button>
+                <button type="button" id="btn-cancelar" class="btn-cancel" style="display:none;">Cancelar</button>
+            </div>
+        </form>
+        <div id="mensaje-api" class="alert" style="display:none;"></div>
+    </section>
+
+    <section class="card">
+        <h2>Consultas, Filtros y Ordenamiento</h2>
+        <div class="toolbar">
+            <input type="text" id="buscar-nombre" placeholder="Buscar por nombre...">
+            <input type="text" id="buscar-curso" placeholder="Filtrar por curso...">
+            <button type="button" id="btn-filtrar" class="btn-primary">Buscar / Filtrar</button>
+            <select id="orden-campo">
+                <option value="nombre">Ordenar por Nombre</option>
+                <option value="promedio">Ordenar por Promedio</option>
+                <option value="dni">Ordenar por DNI</option>
+            </select>
+            <select id="orden-dir">
+                <option value="asc">Ascendente</option>
+                <option value="desc">Descendente</option>
+            </select>
+            <button type="button" id="btn-ordenar" class="btn-secondary">Ordenar</button>
+            <button type="button" id="btn-todos" class="btn-outline">Ver Todos</button>
+        </div>
+
+        <div class="meta-bar">
+            <span id="total-registros">Total de registros: 0</span>
+            <div class="delete-dni-box">
+                <input type="text" id="eliminar-dni-input" maxlength="8" placeholder="DNI a eliminar">
+                <button type="button" id="btn-eliminar-dni" class="btn-danger">Eliminar por DNI</button>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>DNI</th>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Curso</th>
+                    <th>Notas</th>
+                    <th>Promedio</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+                </thead>
+                <tbody id="tabla-estudiantes"></tbody>
+            </table>
+        </div>
+    </section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

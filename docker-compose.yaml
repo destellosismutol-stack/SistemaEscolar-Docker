@@ -1,0 +1,9 @@
+services:
+  sistemaescolar:
+    image: sistemaescolar:1.0
+    container_name: contenedorSistemaEscolar
+    ports:
+      - "9091:8080"
+    env_file:
+      - .env
+    restart: unless-stopped
